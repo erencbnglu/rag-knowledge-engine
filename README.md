@@ -1,6 +1,6 @@
 # RAG Knowledge Engine
 
-RAG mimarisinin arama (retrieval) katmanı. Belgeleri vektörleştirir, sorulan soruya anlamca en yakın bölümleri kaynağıyla birlikte döndürür.
+RAG mimarileri için geliştirdiğim anlamsal arama (retrieval) servisi. Belgeleri vektörleştirir; soruya anlamca en yakın bölümleri kaynağıyla birlikte döndürür.
 
 <p><picture>
   <source media="(max-width: 600px)" srcset="gorsel/rag-tel.png">
@@ -9,13 +9,13 @@ RAG mimarisinin arama (retrieval) katmanı. Belgeleri vektörleştirir, sorulan 
 
 <sub>Sonuçlar, depodaki örnek belge üzerinde yapılan gerçek aramalardan alınmıştır. Değerler kosinüs uzaklığıdır; düşük değer daha yüksek benzerliği gösterir.</sub>
 
-## Nasıl Çalışır
+## İşleme Hattı
 
 1. **Bölümleme:** Markdown belgeleri, anlam bütünlüğünü korumak için başlık yapısına göre bölünür.
 2. **Vektörleştirme:** Her bölüm `gemini-embedding-001` modeliyle 3072 boyutlu bir vektöre dönüştürülür.
 3. **Saklama:** Vektör, metin ve kaynak bilgisi PostgreSQL üzerinde pgvector ile birlikte tutulur.
-4. **Arama:** Bölümler kosinüs uzaklığına göre veritabanında sıralanır, en yakın sonuçlar döner.
-5. **Güncelleme:** Değişen belge yeniden işlendiğinde eski bölümleri kaldırılır, mükerrer kayıt oluşmaz.
+4. **Arama:** Bölümler kosinüs uzaklığına göre doğrudan veritabanında sıralanır.
+5. **Güncelleme:** Değişen belge yeniden işlendiğinde eski bölümler kaldırılır; mükerrer kayıt oluşmaz.
 
 ## API
 
@@ -25,6 +25,6 @@ RAG mimarisinin arama (retrieval) katmanı. Belgeleri vektörleştirir, sorulan 
 | `POST /documents` | Yeni içerik ekler |
 | `GET /health` | Servis durumunu bildirir |
 
-## Teknolojiler
+## Teknoloji Yığını
 
 `Python` `FastAPI` `PostgreSQL` `pgvector` `Gemini API` `Docker`
